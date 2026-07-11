@@ -1184,6 +1184,49 @@ main:focus {
 }
 
 /* --------------------------------------------------------------------------
+   11a. Work showcase (real photos)
+   -------------------------------------------------------------------------- */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.work-card {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  overflow: hidden;
+}
+
+.work-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-caption {
+  padding: 0.85rem 1.1rem;
+  border-left: 2px solid var(--gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+@media (min-width: 720px) {
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
    11b. FAQ
    -------------------------------------------------------------------------- */
 .faq-list {
