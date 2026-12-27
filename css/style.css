@@ -366,7 +366,7 @@ main:focus {
 }
 
 /* Reserve underline space so .active causes no layout shift */
-.site-nav .nav-menu a {
+.site-nav .nav-menu a.nav-link {
   border-bottom: 1px solid transparent;
   padding-bottom: 1px;
 }
@@ -376,6 +376,22 @@ main:focus {
   color: var(--text);
   border-bottom: 1px solid var(--gold);
   padding-bottom: 1px;
+}
+
+/* Mobile menu: ≥44px touch target (desktop unchanged) */
+@media (max-width: 719.98px) {
+  .site-nav .nav-menu a.nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Landscape phones: menu is taller than the screen, so it scrolls itself */
+  .js-enabled .nav-open .nav-menu {
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+  }
 }
 
 .site-nav .btn {
@@ -476,7 +492,7 @@ main:focus {
 .hero-figure {
   position: absolute;
   top: 50%;
-  right: clamp(-3rem, -1vw, 3rem);
+  right: 0;
   transform: translateY(-50%);
   width: min(40vw, 440px);
   height: auto;
@@ -1055,12 +1071,6 @@ main:focus {
   }
 }
 
-@media (min-width: 1024px) {
-  .rd-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 /* --------------------------------------------------------------------------
    10. Industries — 5 tiles
    -------------------------------------------------------------------------- */
@@ -1169,6 +1179,14 @@ main:focus {
   flex-wrap: wrap;
   gap: 0.9rem;
   margin-top: 3rem;
+}
+
+.cert-note {
+  max-width: 70ch;
+  margin-top: 1rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.7;
 }
 
 .cert-badge {
@@ -1314,6 +1332,20 @@ main:focus {
   font-style: normal;
   font-size: 0.92rem;
   line-height: 1.7;
+}
+
+.contact-map-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  color: var(--gold);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.contact-map-link:hover,
+.contact-map-link:focus-visible {
+  color: var(--gold-bright);
+  text-decoration: underline;
 }
 
 .map-embed {

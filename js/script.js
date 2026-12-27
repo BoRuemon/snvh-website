@@ -4,7 +4,7 @@
      1. Gate class (js-enabled) on <html>
      2. Scroll reveal via IntersectionObserver
      3. Mobile nav toggle (nav-open on <body>)
-     4. Active nav link tracking via IntersectionObserver
+     4. Active nav link tracking on scroll
 */
 
 // 1. Gate class — must be first so CSS transitions apply immediately
@@ -83,45 +83,23 @@ document.documentElement.classList.add('js-enabled');
 
   /* ── Active nav link tracking ───────────────────────────────────────── */
 
-  const sections   = document.querySelectorAll('main [id]');
-  const navLinks   = document.querySelectorAll('.nav-menu a');
+  const sections   = document.querySelectorAll('main > [id]');
+  const navLinks   = document.querySelectorAll('.nav-link');
 
-  if (sections.length && navLinks.length && typeof IntersectionObserver !== 'undefined') {
-    // Track which sections are currently intersecting; pick the first visible one
-    const visibleSections = new Set();
-
-    function updateActiveLink() {
-      // Walk sections in DOM order and pick the first currently intersecting
-      let activeId = null;
-      sections.forEach(function (section) {
-        if (activeId === null && visibleSections.has(section.id)) {
-          activeId = section.id;
-        }
-      });
-
-      navLinks.forEach(function (link) {
-        link.classList.remove('active');
-        if (activeId && link.getAttribute('href') === '#' + activeId) {
-          link.classList.add('active');
-        }
-      });
-    }
-
-    const sectionObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            visibleSections.add(entry.target.id);
-          } else {
-            visibleSections.delete(entry.target.id);
-          }
-        });
-        updateActiveLink();
-      },
-      // A section counts as "in view" once 20% of its own height is visible
-      { threshold: 0.2 }
-    );
-
-    sections.forEach(el => sectionObserver.observe(el));
+  // Active = last section whose top has passed just below the fixed header;
+  // at the very bottom of the page, always the last section.
+  function updateActiveLink() {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let activeId = null;
+    sections.forEach(function (section) {
+      if (atBottom || section.getBoundingClientRect().top <= 160) activeId = section.id;
+    });
+    navLinks.forEach(function (link) {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
+    });
   }
+
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  window.addEventListener('resize', updateActiveLink);
+  updateActiveLink();
 }());
