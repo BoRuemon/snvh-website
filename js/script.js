@@ -79,6 +79,11 @@ document.documentElement.classList.add('js-enabled');
         navToggle.focus();
       }
     });
+
+    // Tabbing past the last item closes the menu so it never covers the focused element
+    navToggle.closest('.site-nav').addEventListener('focusout', function (e) {
+      if (isNavOpen() && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closeNav();
+    });
   }
 
   /* ── Active nav link tracking ───────────────────────────────────────── */
