@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://snvh.co.th/">
   <link rel="alternate" hreflang="en" href="https://snvh.co.th/">
   <link rel="alternate" hreflang="th" href="https://snvh.co.th/th/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://snvh.co.th/zh/">
   <link rel="alternate" hreflang="x-default" href="https://snvh.co.th/">
   <meta name="theme-color" content="#141414">
   <meta property="og:title" content="SNVH — Tier-1 Vacuum Thermoforming Supplier, Thailand">
@@ -112,7 +113,7 @@
         "name": "How can I request a quote from SNVH?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Email sales@snvh.co.th with your part drawings, target volumes and timeline, and the SNVH team will respond with a quotation."
+          "text": "Use the quote request form on this page, or email sales@snvh.co.th with your drawings, volumes and timeline."
         }
       }
     ]
@@ -129,6 +130,7 @@
       <div class="lang-switch">
         <a href="th/" lang="th" hreflang="th">TH</a>
         <a href="./" aria-current="page">EN</a>
+        <a href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
       </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
         <span class="nav-toggle-bar"></span>
@@ -144,7 +146,7 @@
           <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
-        <a class="nav-cta btn btn-primary" href="mailto:sales@snvh.co.th">Request a quote</a>
+        <a class="nav-cta btn btn-primary" href="#quote">Request a quote</a>
       </div>
     </nav>
   </header>
@@ -176,7 +178,7 @@
         <h1 class="hero-title">Tier-1 Vacuum Thermoforming for Thailand's Automotive Industry</h1>
         <p class="hero-sub">Large-format thermoformed components manufactured to automotive standards &mdash; build-to-print, under IATF 16949 quality systems, with manufacturing heritage since 1989.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="mailto:sales@snvh.co.th">Request a quote</a>
+          <a class="btn btn-primary" href="#quote">Request a quote</a>
           <a class="btn btn-secondary" href="#capabilities">Explore capabilities <span aria-hidden="true">&darr;</span></a>
         </div>
       </div>
@@ -434,8 +436,62 @@
           </details>
           <details class="faq-item reveal">
             <summary class="faq-q">How can I request a quote from SNVH?</summary>
-            <p class="faq-a">Email <a href="mailto:sales@snvh.co.th">sales@snvh.co.th</a> with your part drawings, target volumes and timeline, and the SNVH team will respond with a quotation.</p>
+            <p class="faq-a">Use the quote request form on this page, or email <a href="mailto:sales@snvh.co.th">sales@snvh.co.th</a> with your drawings, volumes and timeline.</p>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote request -->
+    <section class="quote section" id="quote">
+      <div class="section-inner">
+        <h2 class="section-title">Request a Quote</h2>
+        <p class="quote-fallback">The quote form needs JavaScript. Please email your request to <a href="mailto:sales@snvh.co.th">sales@snvh.co.th</a> instead.</p>
+        <form class="quote-form" action="https://primary-production-cb20.up.railway.app/webhook/website-rfq" method="post">
+          <p class="quote-hint field-wide">Fields marked * are required.</p>
+          <div class="field">
+            <label for="q-name"><span class="field-label">Your name</span> <span aria-hidden="true">*</span></label>
+            <input id="q-name" name="name" type="text" required maxlength="100" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="q-company"><span class="field-label">Company</span> <span aria-hidden="true">*</span></label>
+            <input id="q-company" name="company" type="text" required maxlength="150" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="q-email"><span class="field-label">Email</span> <span aria-hidden="true">*</span></label>
+            <input id="q-email" name="email" type="email" required maxlength="150" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="q-phone"><span class="field-label">Phone</span></label>
+            <input id="q-phone" name="phone" type="tel" maxlength="50" autocomplete="tel">
+          </div>
+          <div class="field field-wide">
+            <label for="q-part"><span class="field-label">Part description (size, material, use)</span> <span aria-hidden="true">*</span></label>
+            <textarea id="q-part" name="part" rows="6" required maxlength="3000"></textarea>
+          </div>
+          <div class="field">
+            <label for="q-volume"><span class="field-label">Annual volume</span></label>
+            <input id="q-volume" name="volume" type="text" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="q-timeline"><span class="field-label">Target timeline</span></label>
+            <input id="q-timeline" name="timeline" type="text" maxlength="100">
+          </div>
+          <input type="hidden" name="lang" value="en">
+          <div class="hp-field" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="quote-error field-wide" role="alert" tabindex="-1" hidden>
+            <p>We could not confirm that your request was sent. Your entries are still here. Try again, or <a href="mailto:sales@snvh.co.th" data-subject="Quote request">send it by email to sales@snvh.co.th</a>.</p>
+          </div>
+          <div class="quote-actions field-wide">
+            <button class="btn btn-primary" type="submit">Send request</button>
+            <p class="quote-privacy">We use these details to respond to your quote request. <a href="privacy/#en">Privacy</a></p>
+          </div>
+          <p class="quote-files field-wide">Send drawings or CAD when you reply to our email, or to <a href="mailto:sales@snvh.co.th">sales@snvh.co.th</a>. Please do not put confidential information in this form.</p>
+        </form>
+        <div class="quote-success" role="status" tabindex="-1" hidden>
+          <p>Thank you. Your quote request has been sent.</p>
         </div>
       </div>
     </section>
@@ -464,7 +520,7 @@
   </main>
 
   <footer class="site-footer">
-    <p class="footer-text">&copy; Sathien NVH Co., Ltd. &middot; Pathum Thani, Thailand</p>
+    <p class="footer-text">&copy; Sathien NVH Co., Ltd. &middot; Pathum Thani, Thailand &middot; <a href="privacy/#en">Privacy</a></p>
   </footer>
 
 </body>

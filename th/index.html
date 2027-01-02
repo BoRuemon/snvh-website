@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://snvh.co.th/th/">
   <link rel="alternate" hreflang="en" href="https://snvh.co.th/">
   <link rel="alternate" hreflang="th" href="https://snvh.co.th/th/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://snvh.co.th/zh/">
   <link rel="alternate" hreflang="x-default" href="https://snvh.co.th/">
   <meta name="theme-color" content="#141414">
   <meta property="og:title" content="SNVH โรงงานขึ้นรูปสุญญากาศ Tier-1 รับผลิตชิ้นส่วนพลาสติกรถยนต์ ปทุมธานี">
@@ -114,7 +115,7 @@
         "name": "ขอใบเสนอราคาจาก SNVH ได้อย่างไร",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ส่งอีเมลมาที่ sales@snvh.co.th พร้อมแบบชิ้นงาน ยอดผลิตที่ต้องการ และกำหนดเวลา ทีมงาน SNVH จะติดต่อกลับพร้อมใบเสนอราคา"
+          "text": "กรอกแบบฟอร์มขอใบเสนอราคาบนหน้านี้ หรือส่งอีเมลมาที่ sales@snvh.co.th พร้อมแบบชิ้นงาน จำนวน และกำหนดเวลา"
         }
       }
     ]
@@ -131,6 +132,7 @@
       <div class="lang-switch">
         <a href="./" aria-current="page">TH</a>
         <a href="../" lang="en" hreflang="en">EN</a>
+        <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
       </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="เปิด/ปิดเมนู">
         <span class="nav-toggle-bar"></span>
@@ -146,7 +148,7 @@
           <li><a class="nav-link" href="#about">เกี่ยวกับเรา</a></li>
           <li><a class="nav-link" href="#contact">ติดต่อ</a></li>
         </ul>
-        <a class="nav-cta btn btn-primary" href="mailto:sales@snvh.co.th">ขอใบเสนอราคา</a>
+        <a class="nav-cta btn btn-primary" href="#quote">ขอใบเสนอราคา</a>
       </div>
     </nav>
   </header>
@@ -178,7 +180,7 @@
         <h1 class="hero-title">โรงงานขึ้นรูปสุญญากาศ Tier-1 สำหรับอุตสาหกรรมยานยนต์ไทย</h1>
         <p class="hero-sub">ผลิตชิ้นงานพลาสติกขนาดใหญ่ตามมาตรฐานยานยนต์ ผลิตตามแบบลูกค้า <span class="nowrap">(Build-to-Print)</span> ภายใต้ระบบคุณภาพ IATF 16949 ต่อยอดจากประสบการณ์การผลิตตั้งแต่ปี 2532</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="mailto:sales@snvh.co.th">ขอใบเสนอราคา</a>
+          <a class="btn btn-primary" href="#quote">ขอใบเสนอราคา</a>
           <a class="btn btn-secondary" href="#capabilities">ดูความสามารถของเรา <span aria-hidden="true">&darr;</span></a>
         </div>
       </div>
@@ -436,8 +438,62 @@
           </details>
           <details class="faq-item reveal">
             <summary class="faq-q">ขอใบเสนอราคาจาก SNVH ได้อย่างไร</summary>
-            <p class="faq-a">ส่งอีเมลมาที่ <a href="mailto:sales@snvh.co.th">sales@snvh.co.th</a> พร้อมแบบชิ้นงาน ยอดผลิตที่ต้องการ และกำหนดเวลา ทีมงาน SNVH จะติดต่อกลับพร้อมใบเสนอราคา</p>
+            <p class="faq-a">กรอกแบบฟอร์มขอใบเสนอราคาบนหน้านี้ หรือส่งอีเมลมาที่ <a href="mailto:sales@snvh.co.th">sales@snvh.co.th</a> พร้อมแบบชิ้นงาน จำนวน และกำหนดเวลา</p>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote request -->
+    <section class="quote section" id="quote">
+      <div class="section-inner">
+        <h2 class="section-title">ขอใบเสนอราคา</h2>
+        <p class="quote-fallback">แบบฟอร์มนี้ต้องเปิดใช้ JavaScript กรุณาส่งคำขอมาทางอีเมล <a href="mailto:sales@snvh.co.th">sales@snvh.co.th</a></p>
+        <form class="quote-form" action="https://primary-production-cb20.up.railway.app/webhook/website-rfq" method="post">
+          <p class="quote-hint field-wide">ช่องที่มีเครื่องหมาย * จำเป็นต้องกรอก</p>
+          <div class="field">
+            <label for="q-name"><span class="field-label">ชื่อของคุณ</span> <span aria-hidden="true">*</span></label>
+            <input id="q-name" name="name" type="text" required maxlength="100" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="q-company"><span class="field-label">บริษัท</span> <span aria-hidden="true">*</span></label>
+            <input id="q-company" name="company" type="text" required maxlength="150" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="q-email"><span class="field-label">อีเมล</span> <span aria-hidden="true">*</span></label>
+            <input id="q-email" name="email" type="email" required maxlength="150" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="q-phone"><span class="field-label">โทรศัพท์</span></label>
+            <input id="q-phone" name="phone" type="tel" maxlength="50" autocomplete="tel">
+          </div>
+          <div class="field field-wide">
+            <label for="q-part"><span class="field-label">รายละเอียดชิ้นงาน (ขนาด วัสดุ การใช้งาน)</span> <span aria-hidden="true">*</span></label>
+            <textarea id="q-part" name="part" rows="6" required maxlength="3000"></textarea>
+          </div>
+          <div class="field">
+            <label for="q-volume"><span class="field-label">ยอดผลิตต่อปี</span></label>
+            <input id="q-volume" name="volume" type="text" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="q-timeline"><span class="field-label">กำหนดเวลาที่ต้องการ</span></label>
+            <input id="q-timeline" name="timeline" type="text" maxlength="100">
+          </div>
+          <input type="hidden" name="lang" value="th">
+          <div class="hp-field" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="quote-error field-wide" role="alert" tabindex="-1" hidden>
+            <p>ระบบยืนยันไม่ได้ว่าคำขอส่งสำเร็จ ข้อมูลที่กรอกไว้ยังอยู่ครบ ลองส่งอีกครั้ง หรือ<a href="mailto:sales@snvh.co.th" data-subject="ขอใบเสนอราคา">ส่งทางอีเมลไปที่ sales@snvh.co.th</a></p>
+          </div>
+          <div class="quote-actions field-wide">
+            <button class="btn btn-primary" type="submit">ส่งคำขอ</button>
+            <p class="quote-privacy">เราใช้ข้อมูลนี้เพื่อตอบคำขอใบเสนอราคาของคุณ <a href="../privacy/#th">นโยบายข้อมูลส่วนบุคคล</a></p>
+          </div>
+          <p class="quote-files field-wide">แบบชิ้นงานหรือไฟล์ CAD ส่งได้ตอนตอบอีเมลกลับ หรือส่งไปที่ <a href="mailto:sales@snvh.co.th">sales@snvh.co.th</a> กรุณาอย่าใส่ข้อมูลลับในแบบฟอร์มนี้</p>
+        </form>
+        <div class="quote-success" role="status" tabindex="-1" hidden>
+          <p>ขอบคุณ เราได้รับคำขอใบเสนอราคาของคุณแล้ว</p>
         </div>
       </div>
     </section>
@@ -466,7 +522,7 @@
   </main>
 
   <footer class="site-footer">
-    <p class="footer-text">&copy; บริษัท เสถียร เอ็น วี เอช จำกัด &middot; ปทุมธานี</p>
+    <p class="footer-text">&copy; บริษัท เสถียร เอ็น วี เอช จำกัด &middot; ปทุมธานี &middot; <a href="../privacy/#th">นโยบายข้อมูลส่วนบุคคล</a></p>
   </footer>
 
 </body>
